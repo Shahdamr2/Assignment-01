@@ -23,20 +23,46 @@ namespace Session01.Controllers
         [HttpGet]
         public IActionResult GetProduct()
         {
-            var product = new List<Product>()
+            //    var product = new List<Product>()
+            //    {
+            //        new Product()
+            //        {
+            //            Id = 1,
+            //            Name = "Laptop"
+            //        },
+            //        new Product()
+            //        {
+            //            Id = 2,
+            //            Name = "Mobile"
+            //        }
+        //};
+        return View();
+    }
+    [HttpGet]
+    public IActionResult GetProductById(int id)
+        {
+            //if id<0 BadRequest
+            //if id ==0 redirect to Index
+            // if id <10 => not found
+            if (id < 0)
             {
-                new Product()
-                {
-                    Id = 1,
-                    Name = "Laptop"
-                },
-                new Product()
-                {
-                    Id = 2,
-                    Name = "Mobile"
-                }
-            }; return Json(product);
+                return BadRequest();
+            }
+            else if (id == 0)
+            {
+                return RedirectToAction(nameof(Index));
+            }
+            else if (id < 10)
+            {
+                return NotFound();
+            }
+            else
+            {
+               return Json(new Product(){Id = 10,Name = "laptop"});
+            }
+
         }
+
 
     }
 }
