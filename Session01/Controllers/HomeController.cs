@@ -4,6 +4,8 @@ using System.Diagnostics;
 
 namespace Session01.Controllers
 {
+    // route: /Home/Index
+    // http://localhost:5000/Home/Index
     public class HomeController : Controller
     {
         public IActionResult Index()
