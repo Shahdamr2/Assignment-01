@@ -8,7 +8,7 @@ namespace Session01.Controllers
         // ACTION METHOD
         [HttpGet]
         //get: baseURL/Product/Index
-        public ContentResult Index()
+        public IActionResult Index()
         {
             //<h1>Shahd Amr</h1>
             //ContentResult contentResult = new ContentResult()
@@ -20,7 +20,8 @@ namespace Session01.Controllers
             return Content("<h1>Shahd Amr</h1>", "text/html");
         }
 
-        public JsonResult GetProduct()
+        [HttpGet]
+        public IActionResult GetProduct()
         {
             var product = new List<Product>()
             {
@@ -36,5 +37,6 @@ namespace Session01.Controllers
                 }
             }; return Json(product);
         }
+
     }
 }
