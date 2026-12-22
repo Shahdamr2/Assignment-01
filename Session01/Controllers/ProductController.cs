@@ -63,6 +63,16 @@ namespace Session01.Controllers
 
         }
 
+        
 
+        public IActionResult FileAction()
+        {
+            var filebytes = System.IO.File.ReadAllBytes("wwwroot/Files/product.pdf");
+            return File(filebytes, "application/pdf", "Product.pdf");
+        }
+        public IActionResult RedirectToLink()
+        {
+            return Redirect("https://www.google.com");
+        }
     }
 }

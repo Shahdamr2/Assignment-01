@@ -7,7 +7,12 @@ namespace Session01
             var builder = WebApplication.CreateBuilder(args);
 
             // Add services to the container.
-            builder.Services.AddControllersWithViews();
+            builder.Services.AddControllersWithViews(); // Add services for controllers with views without Razor Pages
+            builder.Services.AddControllers(); // Add services for controllers without views
+            builder.Services.AddRazorPages(); // Add services for Razor Pages
+            builder.Services.AddMvc(); // Add services for MVC (Model-View-Controller) pattern
+            builder.Services.AddMvcCore(); // Add services for MVC Core (minimal set of features for MVC)
+
 
             var app = builder.Build();
 
@@ -23,6 +28,8 @@ namespace Session01
             app.UseRouting();
 
             app.UseAuthorization();
+            app.UseStaticFiles(); // Serve static files from the wwwroot folder
+            //app.MapConnections(); // Map SignalR connections
 
             app.MapStaticAssets();
             app.MapControllerRoute(
