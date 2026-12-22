@@ -10,13 +10,13 @@ namespace Session01.Controllers
         public ContentResult Index()
         {
             //<h1>Shahd Amr</h1>
-            ContentResult contentResult = new ContentResult()
-            {
-                Content = "<h1>Shahd Amr</h1>",
-                StatusCode = 200,
-                ContentType = "text/html"
-            };
-            return contentResult;
+            //ContentResult contentResult = new ContentResult()
+            //{
+            //    Content = "<h1>Shahd Amr</h1>",
+            //    StatusCode = 200,
+            //    ContentType = "text/html"
+            //};
+            return Content("<h1>Shahd Amr</h1>", "text/html");
         }
     }
 }
