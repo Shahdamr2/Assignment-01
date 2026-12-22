@@ -2,7 +2,7 @@
 
 namespace Session01.Controllers
 {
-    public class TestController
+    public class TestController : Controller
     {
         public IActionResult Index()
         {
