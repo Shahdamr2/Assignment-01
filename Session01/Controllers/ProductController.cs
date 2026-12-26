@@ -12,7 +12,7 @@ namespace Session01.Controllers
         // get: baseurl/product/search?id=10 => id =10
 
         [HttpGet]
-        public IActionResult Search([FromQuery]int id,string name)
+        public IActionResult Search(ProductFilter filter)
         {
             return View();
         }
