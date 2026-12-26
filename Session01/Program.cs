@@ -13,8 +13,11 @@ namespace Session01
             builder.Services.AddMvc(); // Add services for MVC (Model-View-Controller) pattern
             builder.Services.AddMvcCore(); // Add services for MVC Core (minimal set of features for MVC)
 
-
+            
             var app = builder.Build();
+
+            app.UseMiddleware<CustomMiddleware.RequestTimingMiddleware>();
+
             app.Use(async(context,next) =>
             {
                 Console.WriteLine($"Hello "); //request path
