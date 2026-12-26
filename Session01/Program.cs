@@ -15,6 +15,12 @@ namespace Session01
 
 
             var app = builder.Build();
+            app.Use(async(context,next) =>
+            {
+                Console.WriteLine($"Hello "); //request path
+                await next.Invoke(context);
+                Console.WriteLine($"Bye");//response status code
+            });
 
             // Configure the HTTP request pipeline.
             if (!app.Environment.IsDevelopment())
