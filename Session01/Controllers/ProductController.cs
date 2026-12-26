@@ -3,9 +3,36 @@ using Session01.Models;
 
 namespace Session01.Controllers
 {
-    [Route("Product")]
+    //[Route("Product")]
     public class ProductController : Controller
     {
+
+        // GET: baseurl/product/search =>id =0
+        //get: baseurl/product/search/10 => id =10
+        // get: baseurl/product/search?id=10 => id =10
+
+        [HttpGet]
+        public IActionResult Search([FromQuery]int id,string name)
+        {
+            return View();
+        }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
         // ACTION METHOD
         [HttpGet]
@@ -78,7 +105,7 @@ namespace Session01.Controllers
         }
         //Get baseurl/product/getproductbycode/1
 
-        [HttpGet("ProductCode/{code: int}")]
+        [HttpGet("ProductCode/{code:int}")]
 
         public IActionResult GetProductByCode(int code)
         {
