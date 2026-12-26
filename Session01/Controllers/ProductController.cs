@@ -3,8 +3,10 @@ using Session01.Models;
 
 namespace Session01.Controllers
 {
+    [Route("Product")]
     public class ProductController : Controller
     {
+
         // ACTION METHOD
         [HttpGet]
         //get: baseURL/Product/Index
@@ -38,8 +40,8 @@ namespace Session01.Controllers
         //};
         return View();
     }
-    [HttpGet]
-    public IActionResult GetProductById(int id)
+        [HttpGet]
+        public IActionResult GetProductById(int id)
         {
             //if id<0 BadRequest
             //if id ==0 redirect to Index
@@ -73,6 +75,14 @@ namespace Session01.Controllers
         public IActionResult RedirectToLink()
         {
             return Redirect("https://www.google.com");
+        }
+        //Get baseurl/product/getproductbycode/1
+
+        [HttpGet("ProductCode/{code: int}")]
+
+        public IActionResult GetProductByCode(int code)
+        {
+            return Json(new Product() { Id = code, Name = "Laptop" });
         }
     }
 }

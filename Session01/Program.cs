@@ -44,6 +44,25 @@ namespace Session01
             //app.MapConnections(); // Map SignalR connections
 
             app.MapStaticAssets();
+
+            // http://localhost
+            // baseurl => homecontroller => index action method
+            //baseurl/products => productscontroller => index action method
+            //baseurl/product/getproduct => productcontroller => getproduct action method
+            //baseurl/product/getproduct/1 => productcontroller => getproduct action method with id parameter
+
+            //convention routing
+
+            app.MapControllerRoute(
+                name: "default",
+                pattern: "Test/{id}" ,
+                defaults : new
+                {
+                    controller = "Product",
+                    action = "GetProductById"
+                }
+                );
+
             app.MapControllerRoute(
                 name: "default",
                 pattern: "{controller=Home}/{action=Index}/{id?}")
