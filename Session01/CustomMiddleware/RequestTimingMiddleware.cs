@@ -16,5 +16,15 @@ namespace Session01.CustomMiddleware
             watch.Stop();
             Console.WriteLine($"{context.Request.Path}- {watch.ElapsedMilliseconds} ms");
         }
+
+        
+    }
+
+    public static class RequestTimingMiddlewareBuiltIn
+    {
+        public static IApplicationBuilder UseRequestTiming(this IApplicationBuilder builder)
+        {
+            return builder.UseMiddleware<RequestTimingMiddleware>();
+        }
     }
 }

@@ -1,3 +1,5 @@
+using Session01.CustomMiddleware;
+
 namespace Session01
 {
     public class Program
@@ -16,7 +18,8 @@ namespace Session01
             
             var app = builder.Build();
 
-            app.UseMiddleware<CustomMiddleware.RequestTimingMiddleware>();
+            //app.UseMiddleware<CustomMiddleware.RequestTimingMiddleware>();
+            app.UseRequestTiming(); // Use the custom middleware for request timing
 
             app.Use(async(context,next) =>
             {
